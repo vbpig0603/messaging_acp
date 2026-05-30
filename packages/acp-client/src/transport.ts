@@ -27,9 +27,15 @@ export class Transport extends EventEmitter {
     this.process.stdout.on("data", (chunk: Buffer) => {
       this.emit("data", chunk.toString());
     });
+    this.process.stdout.on("error", (err: Error) => {
+      this.emit("error", err);
+    });
 
     this.process.stderr.on("data", (chunk: Buffer) => {
       this.emit("stderr", chunk.toString());
+    });
+    this.process.stderr.on("error", (err: Error) => {
+      this.emit("error", err);
     });
 
     this.process.on("close", (code: number | null) => {
