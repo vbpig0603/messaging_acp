@@ -43,6 +43,9 @@ export class AcpClient extends EventEmitter<AcpClientEvents> {
   }
 
   async start(): Promise<AgentInfo> {
+    if (this.started) {
+      throw new Error("AcpClient already started");
+    }
     this.transport.start();
     this.started = true;
 
@@ -61,7 +64,11 @@ export class AcpClient extends EventEmitter<AcpClientEvents> {
         resolve();
         return;
       }
-      this.once("close", () => resolve());
+      const timeout = setTimeout(() => resolve(), 1000);
+      this.once("close", () => {
+        clearTimeout(timeout);
+        resolve();
+      });
       this.transport.stop();
       this.started = false;
     });
