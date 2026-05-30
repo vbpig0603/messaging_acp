@@ -1,11 +1,12 @@
 {
   "name": "conferants",
   "version": "1.0.0",
+  "private": true,
   "type": "module",
   "workspaces": [
     "packages/*"
   ],
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "*"
   }
 }
