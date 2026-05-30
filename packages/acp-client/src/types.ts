@@ -177,11 +177,6 @@ export interface AcpClientConfig {
   env?: Record<string, string>;
 }
 
-export interface NewSessionParams {
-  cwd: string;
-  mcpServers?: McpServerConfig[];
-}
-
 export interface PermissionRequest {
   requestId: string;
   toolName: string;
