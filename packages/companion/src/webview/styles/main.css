@@ -1,0 +1,309 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background: var(--vscode-sideBar-background);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* FlowBar */
+.flow-bar {
+  flex: 0 0 33.333%;
+  border-bottom: 1px solid var(--vscode-sideBar-border);
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.flow-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.flow-bar-title {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--vscode-descriptionForeground);
+}
+
+.flow-bar-new-btn {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.flow-bar-new-btn:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.session-item {
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.session-item:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.session-item.active {
+  background: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+
+.session-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.session-item.active .session-dot {
+  background: currentColor;
+}
+
+.session-close {
+  margin-left: auto;
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: 11px;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.session-close:hover {
+  opacity: 1;
+}
+
+/* ChatView */
+.chat-view {
+  flex: 1 1 66.666%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.chat-input-area {
+  border-top: 1px solid var(--vscode-sideBar-border);
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border);
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 3px;
+  resize: none;
+  min-height: 32px;
+}
+
+.chat-send-btn {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+.chat-send-btn:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+/* MessageBubble */
+.message-bubble {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  max-width: 85%;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.message-bubble.user {
+  background: var(--vscode-textBlockQuote-background);
+  margin-left: auto;
+}
+
+.message-bubble.agent {
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-sideBar-border);
+}
+
+/* ThinkingBlock */
+.thinking-block {
+  margin-bottom: 8px;
+  border: 1px solid var(--vscode-sideBar-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.thinking-header {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.thinking-header:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.thinking-arrow {
+  transition: transform 0.15s;
+  font-size: 10px;
+}
+
+.thinking-arrow.expanded {
+  transform: rotate(90deg);
+}
+
+.thinking-body {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  white-space: pre-wrap;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* ConsoleBlock */
+.console-block {
+  margin-bottom: 8px;
+  border: 1px solid var(--vscode-sideBar-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.console-header {
+  padding: 2px 10px;
+  font-size: 11px;
+  background: var(--vscode-titleBar-activeBackground);
+  color: var(--vscode-descriptionForeground);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.console-body {
+  padding: 6px 10px;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  color: var(--vscode-terminal-foreground);
+  background: var(--vscode-terminal-background, #1e1e1e);
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* CodeLink */
+.code-link {
+  color: var(--vscode-textLink-foreground);
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+.code-link:hover {
+  color: var(--vscode-textLink-activeForeground);
+}
+
+/* PermissionCard */
+.permission-card {
+  margin-bottom: 8px;
+  border: 1px solid var(--vscode-inputValidation-warningBorder, #cca700);
+  border-radius: 4px;
+  padding: 8px 10px;
+  background: var(--vscode-inputValidation-warningBackground, rgba(204, 167, 0, 0.1));
+}
+
+.permission-label {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  margin-bottom: 4px;
+}
+
+.permission-command {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  padding: 4px 6px;
+  background: var(--vscode-textCodeBlock-background);
+  border-radius: 3px;
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.permission-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.permission-allow-btn {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.permission-allow-btn:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.permission-deny-btn {
+  background: transparent;
+  color: var(--vscode-foreground);
+  border: 1px solid var(--vscode-sideBar-border);
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.permission-deny-btn:hover {
+  background: var(--vscode-list-hoverBackground);
+}
