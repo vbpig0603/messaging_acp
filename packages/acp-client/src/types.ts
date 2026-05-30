@@ -69,7 +69,7 @@ export interface McpServerConfig {
   name: string;
   command: string;
   args?: string[];
-  env?: { name: string; value: string }[];
+  env?: Record<string, string>;
 }
 
 export interface SessionInfo {
@@ -175,11 +175,4 @@ export interface AcpClientConfig {
   args?: string[];
   cwd?: string;
   env?: Record<string, string>;
-}
-
-export interface PermissionRequest {
-  requestId: string;
-  toolName: string;
-  toolCallId: string;
-  args: Record<string, unknown>;
 }
