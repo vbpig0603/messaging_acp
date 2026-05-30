@@ -1,0 +1,9 @@
+{
+  "name": "acp-client",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "devDependencies": {
+    "@types/node": "latest"
+  }
+}

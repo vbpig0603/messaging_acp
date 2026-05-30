@@ -1,0 +1,44 @@
+{
+  "name": "companion",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/extension.ts",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "conferants.open",
+        "title": "Open ConferAnts Companion"
+      }
+    ],
+    "configuration": {
+      "title": "ConferAnts",
+      "properties": {
+        "conferants.consoleMaxHeight": {
+          "type": "number",
+          "default": 200,
+          "description": "console log 區塊最大高度（px）"
+        },
+        "conferants.opencodeCommand": {
+          "type": "string",
+          "default": "opencode",
+          "description": "opencode 執行檔路徑或命令"
+        },
+        "conferants.opencodeArgs": {
+          "type": "array",
+          "default": [],
+          "description": "opencode 額外的 CLI 參數"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "acp-client": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0"
+  }
+}
