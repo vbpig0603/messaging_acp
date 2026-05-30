@@ -401,3 +401,18 @@ Companion 提供以下 VS Code 設定（在 `package.json` contributes.configura
 - SQLite 訊息歷史持久化
 - 遠端 ACP 傳輸（Streamable HTTP 仍在草案階段）
 - 自訂 VS Code extension 圖示和品牌
+
+---
+
+## 後續 Phase 規劃（部分）
+
+### Reliable Agent（Phase 3+）
+
+Reliable 是 ConferAnts Hub 中的一個 Sub-Agent，對使用者呈現為一般 agent，但行為特質為「耿直」—— 產生絕對一致、可預測的回覆。
+
+**設計原則：**
+
+- **核心邏輯由程式碼實作**，不依賴 LLM 生成，確保輸出確定性
+- 可搭配低階 LLM 用於參數提取（如從自然語言中解析結構化參數）
+- 以 Sub-Agent 形式存在於 Hub 架構中，透過 ACP session 與其他 agent 並列
+- 使用者看到的就是一個名為 Reliable 的 agent，行為特質是產生可信賴的確定性回覆
