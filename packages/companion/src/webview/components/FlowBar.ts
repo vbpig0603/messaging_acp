@@ -14,15 +14,6 @@ export class FlowBar extends Component<FlowBarState> {
     private onCloseSession: (sessionId: string) => void
   ) {
     super({ sessions: [], activeSessionId: null });
-
-    const refresh = () => {
-      const sessions = this.getSessions();
-      if (sessions.length !== this.state.sessions.length || sessions !== this.state.sessions) {
-        this.setState({ sessions });
-      }
-      requestAnimationFrame(refresh);
-    };
-    refresh();
   }
 
   render(): HTMLElement {

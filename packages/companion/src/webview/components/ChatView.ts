@@ -19,25 +19,18 @@ export class ChatView extends Component<{
     private onSendPrompt: (message: string) => void
   ) {
     super({ messages: [], consoleMaxHeight: 200, inputValue: "" });
-
-    const refresh = () => {
-      const updates = this.getUpdates();
-      if (updates.length !== this.state.messages.length) {
-        this.setState({ messages: updates, consoleMaxHeight: this.getConsoleMaxHeight() });
-      }
-      requestAnimationFrame(refresh);
-    };
-    refresh();
+  }
   }
 
   render(): HTMLElement {
+    const messages = this.getUpdates();
     const container = this.h("div", { class: "chat-view" });
     const messagesDiv = this.h("div", { class: "chat-messages" });
 
     let currentThinking: SessionUpdate[] = [];
     let inThinking = false;
 
-    for (const update of this.state.messages) {
+    for (const update of messages) {
       const type = update.sessionUpdate;
 
       if (type === "agent_thinking_chunk") {
@@ -61,14 +54,13 @@ export class ChatView extends Component<{
         messagesDiv.appendChild(new ConsoleBlock(
           tc.toolName,
           JSON.stringify(tc.args, null, 2),
-          this.state.consoleMaxHeight
+          this.getConsoleMaxHeight()
         ).mount());
-      }
 
       if (type === "tool_result" && update.content.type === "tool_result") {
         const tr = update.content;
         const output = tr.result?.content?.map((c) => c.text).join("\n") ?? "";
-        messagesDiv.appendChild(new ConsoleBlock(tr.toolName, output, this.state.consoleMaxHeight).mount());
+        messagesDiv.appendChild(new ConsoleBlock(tr.toolName, output, this.getConsoleMaxHeight()).mount());
       }
 
       if (type === "permission_request" && update.content.type === "permission_request") {
