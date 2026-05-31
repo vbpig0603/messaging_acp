@@ -31,10 +31,17 @@ async function openCompanionPanel(context: vscode.ExtensionContext) {
     {
       enableScripts: true,
       retainContextWhenHidden: true,
+      localResourceRoots: [
+        vscode.Uri.joinPath(context.extensionUri, "src", "webview"),
+      ],
     }
   );
 
-  currentPanel.webview.html = getWebviewHtml();
+  const webviewUri = currentPanel.webview.asWebviewUri(
+    vscode.Uri.joinPath(context.extensionUri, "src", "webview")
+  );
+
+  currentPanel.webview.html = getWebviewHtml(webviewUri);
 
   currentPanel.webview.postMessage({
     command: "config",
@@ -171,18 +178,21 @@ async function openCompanionPanel(context: vscode.ExtensionContext) {
   });
 }
 
-function getWebviewHtml(): string {
+function getWebviewHtml(baseUri: vscode.Uri): string {
+  const styleUri = baseUri.with({ path: baseUri.path + "/styles/main.css" });
+  const scriptUri = baseUri.with({ path: baseUri.path + "/main.js" });
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${baseUri.scheme}://${baseUri.authority} 'unsafe-inline'; script-src ${baseUri.scheme}://${baseUri.authority};">
   <title>ConferAnts Companion</title>
-  <link rel="stylesheet" href="./webview/styles/main.css">
+  <link rel="stylesheet" href="${styleUri}">
 </head>
 <body>
   <div id="root"></div>
-  <script src="./webview/main.js"></script>
+  <script src="${scriptUri}"></script>
 </body>
 </html>`;
 }

@@ -38,6 +38,9 @@ export class App extends Component<AppState> {
     );
 
     window.addEventListener("message", (event) => this.handleMessage(event.data));
+    window.addEventListener("conferants:openFile", ((e: CustomEvent) => {
+      this.openFile(e.detail.filePath, e.detail.line);
+    }) as EventListener);
   }
 
   render(): HTMLElement {

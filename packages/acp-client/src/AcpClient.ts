@@ -34,7 +34,7 @@ export class AcpClient extends EventEmitter<AcpClientEvents> {
     };
     this.transport = new Transport(transportConfig);
     this.transport.on("data", (chunk: string) => this.handleData(chunk));
-    this.transport.on("stderr", (msg: string) => this.emit("error", new Error(msg)));
+    this.transport.on("stderr", (msg: string) => console.debug("[acp-client agent]", msg));
     this.transport.on("close", () => {
       this.started = false;
       this.emit("close");
@@ -121,7 +121,7 @@ export class AcpClient extends EventEmitter<AcpClientEvents> {
     }
   }
 
-  private sendRequest(id: number | string, method: string, params: Record<string, unknown>): Promise<unknown> {
+  private sendRequest(id: number | string, method: string, params: Record<string, unknown>, timeoutMs = 30000): Promise<unknown> {
     const payload = this.codec.encode({
       jsonrpc: "2.0" as const,
       id,
@@ -131,7 +131,14 @@ export class AcpClient extends EventEmitter<AcpClientEvents> {
     this.transport.send(payload);
 
     return new Promise((resolve, reject) => {
-      this.pendingRequests.set(id, { resolve, reject });
+      const timeout = setTimeout(() => {
+        this.pendingRequests.delete(id);
+        reject(new Error(`Request ${method} (${id}) timed out after ${timeoutMs}ms`));
+      }, timeoutMs);
+      this.pendingRequests.set(id, {
+        resolve: (value) => { clearTimeout(timeout); resolve(value); },
+        reject: (error) => { clearTimeout(timeout); reject(error); },
+      });
     });
   }
 
